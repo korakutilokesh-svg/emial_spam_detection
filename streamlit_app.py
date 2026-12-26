@@ -176,29 +176,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.markdown("### Enter Your Email or Message")
-
-user_text = st.chat_input(
-    "Type or paste your email message here..."
-)
-
-if user_text:
-
-    with st.spinner("Analyzing your message..."):
-        results = predict_text(user_text)
-
-    predicted_class = max(results, key=results.get)
-    confidence = results[predicted_class] * 100
-
-    st.success(f"Prediction: {predicted_class}")
-
-    st.metric(
-        "Confidence",
-        f"{confidence:.2f}%"
-    )
-
-    st.subheader("Class Probabilities")
-    st.bar_chart(results)
 
 
 # Email input section
