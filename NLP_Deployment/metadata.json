@@ -1,0 +1,12 @@
+{
+    "model_name": "google/electra-small-discriminator",
+    "categories": [
+        "ham",
+        "smishing",
+        "spam"
+    ],
+    "text_col": "TEXT",
+    "target_col": "LABEL",
+    "max_length": 64,
+    "embedding_dim": 256
+}

@@ -1,0 +1,12 @@
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+Dataset_10191.csv
+*.ipynb
+*.pdf
+
+NLP_TR_Classification_Models/
+Pretrained_TR_Weights/
+Deployment/
