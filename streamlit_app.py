@@ -1,4 +1,10 @@
+import os
+import json
+import torch
+import torch.nn as nn
+import streamlit as st
 
+from transformers import AutoTokenizer, AutoModel
 st.markdown("""
 <div class="college-header">
     <h2>VISWAM ENGINEERING COLLEGE</h2>
