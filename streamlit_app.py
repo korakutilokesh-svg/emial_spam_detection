@@ -140,6 +140,26 @@ st.markdown("""
     border-top: 1px solid #C49A36;
     padding: 20px;
 }
+/* Compact themed message input */
+.stChatInput textarea {
+    background-color: #17243A !important;
+    color: #FFFFFF !important;
+    border: 1px solid #C49A36 !important;
+    border-radius: 10px !important;
+}
+
+.stChatInput textarea::placeholder {
+    color: #AAB8CC !important;
+}
+
+.stChatInput button {
+    background-color: #2563EB !important;
+    color: white !important;
+}
+
+.stChatInput {
+    border-color: #C49A36 !important;
+}
 </style>
 <div class="college-header">
     <h2>VISWAM ENGINEERING COLLEGE</h2>
@@ -155,6 +175,30 @@ st.markdown("""
     AI-powered Email Classification using ELECTRA Transformer
 </div>
 """, unsafe_allow_html=True)
+
+st.markdown("### Enter Your Email or Message")
+
+user_text = st.chat_input(
+    "Type or paste your email message here..."
+)
+
+if user_text:
+
+    with st.spinner("Analyzing your message..."):
+        results = predict_text(user_text)
+
+    predicted_class = max(results, key=results.get)
+    confidence = results[predicted_class] * 100
+
+    st.success(f"Prediction: {predicted_class}")
+
+    st.metric(
+        "Confidence",
+        f"{confidence:.2f}%"
+    )
+
+    st.subheader("Class Probabilities")
+    st.bar_chart(results)
 
 
 # Email input section
