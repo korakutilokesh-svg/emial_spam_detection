@@ -80,4 +80,32 @@ st.markdown("""
 <div class="subtitle">
     AI-powered Email Classification using ELECTRA Transformer
 </div>
+st.write("### Enter Your Email or Message")
+
+user_text = st.text_area(
+    "Message",
+    placeholder="Type your email or message here...",
+    height=150,
+    label_visibility="collapsed"
+)
+
+if st.button("Predict"):
+
+    if user_text.strip():
+
+        with st.spinner("Analyzing your message..."):
+            results = predict_text(user_text)
+
+        predicted_class = max(results, key=results.get)
+        confidence = results[predicted_class] * 100
+
+        st.success(f"Prediction: {predicted_class}")
+
+        st.metric("Confidence", f"{confidence:.2f}%")
+
+        st.subheader("Class Probabilities")
+        st.bar_chart(results)
+
+    else:
+        st.warning("Please enter a message.")
 """, unsafe_allow_html=True)
